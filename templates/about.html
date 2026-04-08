@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}About Us — LuxeStay Hotel{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-content">
+    <h1>About <span class="text-gold">LuxeStay</span></h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+        <li class="breadcrumb-item active">About</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="about-img-placeholder">🏨</div>
+      </div>
+      <div class="col-lg-6 about-text">
+        <h2 class="mb-3">A Legacy of <span class="text-gold">Luxury &amp; Comfort</span></h2>
+        <p>Founded in 2009, LuxeStay Hotel has been a beacon of luxury hospitality for over 15 years. Nestled in the heart of the city, our hotel combines timeless elegance with modern sophistication.</p>
+        <p>We believe that every guest deserves an extraordinary experience. From our meticulously designed rooms to our award-winning restaurants and rejuvenating spa, we leave no stone unturned in crafting the perfect stay.</p>
+        <p>Our dedicated team of hospitality professionals works tirelessly to ensure that your time with us is filled with warmth, comfort, and lasting memories.</p>
+        <div class="row g-3 mt-2">
+          <div class="col-6">
+            <div class="dash-stat">
+              <div class="dash-stat-icon gold"><i class="fa fa-award"></i></div>
+              <div>
+                <div class="dash-stat-num">20+</div>
+                <div class="dash-stat-label">Awards Won</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="dash-stat">
+              <div class="dash-stat-icon blue"><i class="fa fa-users"></i></div>
+              <div>
+                <div class="dash-stat-num">500+</div>
+                <div class="dash-stat-label">Happy Guests</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad bg-light-custom">
+  <div class="container">
+    <h2 class="section-title">Meet Our <span class="text-gold">Team</span></h2>
+    <p class="section-subtitle">The passionate people behind your exceptional experience.</p>
+    <div class="row g-4 justify-content-center">
+      {% set team = [
+        ('James Miller', 'General Manager', '👨‍💼'),
+        ('Sofia Chen', 'Head Chef', '👩‍🍳'),
+        ('David Park', 'Spa Director', '🧖‍♂️'),
+        ('Laura Martinez', 'Guest Relations', '👩‍💼'),
+      ] %}
+      {% for name, role, emoji in team %}
+      <div class="col-md-3 col-sm-6 text-center">
+        <div class="service-card">
+          <span class="service-icon">{{ emoji }}</span>
+          <h5>{{ name }}</h5>
+          <p class="text-muted small">{{ role }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

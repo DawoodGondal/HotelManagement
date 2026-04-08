@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block title %}LuxeStay Hotel — Luxury Redefined{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Welcome to <span>LuxeStay Hotel</span></h1>
+    <p>Experience unparalleled luxury, world-class cuisine, and exceptional service in the heart of the city.</p>
+    <div class="hero-buttons">
+      <a href="{{ url_for('rooms') }}" class="btn-primary-custom">Explore Rooms</a>
+      <a href="{{ url_for('booking') }}" class="btn-outline-custom">Book Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats-section">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number"><span class="counter-num" data-target="500" data-suffix="+">500+</span></div>
+          <div class="stat-label">Happy Guests</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number"><span class="counter-num" data-target="50" data-suffix="+">50+</span></div>
+          <div class="stat-label">Luxury Rooms</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number"><span class="counter-num" data-target="15" data-suffix="+">15+</span></div>
+          <div class="stat-label">Years of Excellence</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number"><span class="counter-num" data-target="20" data-suffix="+">20+</span></div>
+          <div class="stat-label">Award Wins</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section-pad bg-light-custom">
+  <div class="container">
+    <h2 class="section-title">Why Choose <span class="text-gold">LuxeStay</span>?</h2>
+    <p class="section-subtitle">We go beyond hospitality — we create unforgettable experiences.</p>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa fa-bed"></i></div>
+          <h4>Premium Rooms</h4>
+          <p>Each room is meticulously designed with premium furnishings and modern amenities for ultimate comfort.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa fa-concierge-bell"></i></div>
+          <h4>24/7 Concierge</h4>
+          <p>Our dedicated concierge team is available around the clock to cater to your every need.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa fa-utensils"></i></div>
+          <h4>Fine Dining</h4>
+          <p>Savour exquisite cuisine crafted by world-renowned chefs in our award-winning restaurants.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa fa-swimming-pool"></i></div>
+          <h4>Spa &amp; Pool</h4>
+          <p>Rejuvenate your body and mind at our world-class spa and infinity pool with stunning views.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa fa-shield-alt"></i></div>
+          <h4>Secure Stay</h4>
+          <p>Your safety is our priority. 24/7 security with state-of-the-art surveillance systems.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa fa-wifi"></i></div>
+          <h4>High-Speed Wi-Fi</h4>
+          <p>Stay connected with complimentary high-speed internet throughout the entire property.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Rooms -->
+<section class="section-pad">
+  <div class="container">
+    <h2 class="section-title">Featured <span class="text-gold">Rooms</span></h2>
+    <p class="section-subtitle">Discover our handpicked selection of luxury accommodations.</p>
+    <div class="row g-4">
+      {% for room in rooms %}
+      <div class="col-md-4">
+        <div class="room-card">
+          <div class="room-card-img">
+            <span>🏨</span>
+          </div>
+          <div class="room-card-body">
+            <span class="room-type-badge">{{ room.type }}</span>
+            <h3 class="room-card-title">{{ room.name }}</h3>
+            <p class="text-muted small mb-2">{{ room.description[:100] }}...</p>
+            <div class="room-amenities">
+              {% for amenity in room.amenities[:3] %}
+                <span class="amenity-tag">{{ amenity }}</span>
+              {% endfor %}
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="room-price">${{ room.price_per_night }}<span>/night</span></div>
+              <a href="{{ url_for('booking', room_id=room._id) }}" class="btn-primary-custom" style="padding:.5rem 1.2rem;font-size:.9rem;">Book</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-5">
+      <a href="{{ url_for('rooms') }}" class="btn-primary-custom">View All Rooms</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-pad bg-dark-custom">
+  <div class="container text-center">
+    <h2 class="mb-3">Ready for an Unforgettable Stay?</h2>
+    <p class="mb-4 opacity-75">Book your room today and enjoy exclusive member benefits.</p>
+    {% if session.get('user_id') %}
+      <a href="{{ url_for('booking') }}" class="btn-primary-custom">Book Now</a>
+    {% else %}
+      <a href="{{ url_for('register') }}" class="btn-primary-custom">Get Started</a>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}
