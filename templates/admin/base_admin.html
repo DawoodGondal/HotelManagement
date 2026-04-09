@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin — LuxeStay{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="background:#f5f5f5;">
+
+<div class="d-flex" style="min-height:100vh;">
+
+  <!-- Sidebar -->
+  <div class="admin-sidebar" style="width:240px;flex-shrink:0;">
+    <a href="{{ url_for('admin_dashboard') }}" class="brand d-block">
+      <i class="fa fa-hotel me-2"></i>LuxeStay Admin
+    </a>
+    <nav>
+      <a href="{{ url_for('admin_dashboard') }}"
+         class="admin-nav-link {% if request.endpoint == 'admin_dashboard' %}active{% endif %}">
+        <i class="fa fa-tachometer-alt"></i> Dashboard
+      </a>
+      <a href="{{ url_for('manage_rooms') }}"
+         class="admin-nav-link {% if 'room' in request.endpoint %}active{% endif %}">
+        <i class="fa fa-bed"></i> Rooms
+      </a>
+      <a href="{{ url_for('manage_bookings') }}"
+         class="admin-nav-link {% if 'booking' in request.endpoint %}active{% endif %}">
+        <i class="fa fa-calendar-check"></i> Bookings
+      </a>
+      <hr style="border-color:rgba(255,255,255,.1);margin:1rem 1.5rem;">
+      <a href="{{ url_for('index') }}" class="admin-nav-link">
+        <i class="fa fa-globe"></i> View Site
+      </a>
+      <a href="{{ url_for('logout') }}" class="admin-nav-link">
+        <i class="fa fa-sign-out-alt"></i> Logout
+      </a>
+    </nav>
+  </div>
+
+  <!-- Main content -->
+  <div class="flex-grow-1">
+    <!-- Top bar -->
+    <div style="background:#fff;padding:.75rem 1.5rem;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;">
+      <h6 class="mb-0 fw-bold" style="color:#1a1a2e;">
+        {% block page_title %}Admin Panel{% endblock %}
+      </h6>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-warning text-dark">Admin</span>
+        <span class="small text-muted">{{ session.get('user_name') }}</span>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <!-- Flash messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

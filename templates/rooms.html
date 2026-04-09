@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Our Rooms — LuxeStay Hotel{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-content">
+    <h1>Our <span class="text-gold">Rooms</span></h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+        <li class="breadcrumb-item active">Rooms</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+
+    <!-- Filter Buttons -->
+    <div class="d-flex flex-wrap gap-2 justify-content-center mb-5">
+      <button class="btn btn-outline-secondary filter-btn active" data-filter="all">All Rooms</button>
+      <button class="btn btn-outline-secondary filter-btn" data-filter="single">Single</button>
+      <button class="btn btn-outline-secondary filter-btn" data-filter="double">Double</button>
+      <button class="btn btn-outline-secondary filter-btn" data-filter="suite">Suite</button>
+      <button class="btn btn-outline-secondary filter-btn" data-filter="family">Family</button>
+      <button class="btn btn-outline-secondary filter-btn" data-filter="executive">Executive</button>
+      <button class="btn btn-outline-secondary filter-btn" data-filter="penthouse">Penthouse</button>
+    </div>
+
+    <div class="row g-4">
+      {% for room in rooms %}
+      <div class="col-lg-4 col-md-6 room-item" data-type="{{ room.type }}">
+        <div class="room-card">
+          <div class="room-card-img">
+            <span>🏨</span>
+          </div>
+          <div class="room-card-body">
+            <span class="room-type-badge">{{ room.type }}</span>
+            <h3 class="room-card-title">{{ room.name }}</h3>
+            <p class="text-muted small mb-2">{{ room.description }}</p>
+            <p class="small text-muted mb-1">
+              <i class="fa fa-user me-1"></i>Capacity: {{ room.capacity }} guest{{ 's' if room.capacity > 1 else '' }}
+            </p>
+            <div class="room-amenities">
+              {% for amenity in room.amenities %}
+                <span class="amenity-tag">{{ amenity }}</span>
+              {% endfor %}
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="room-price">${{ room.price_per_night }}<span>/night</span></div>
+              {% if session.get('user_id') %}
+                <a href="{{ url_for('booking', room_id=room._id) }}" class="btn-primary-custom" style="padding:.5rem 1.2rem;font-size:.9rem;">Book Now</a>
+              {% else %}
+                <a href="{{ url_for('login') }}" class="btn-primary-custom" style="padding:.5rem 1.2rem;font-size:.9rem;">Login to Book</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if not rooms %}
+      <div class="text-center py-5">
+        <span style="font-size:4rem;">🛏</span>
+        <h4 class="mt-3">No rooms available right now.</h4>
+        <p class="text-muted">Please check back later.</p>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}

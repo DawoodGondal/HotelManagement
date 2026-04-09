@@ -1,0 +1,106 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Admin Dashboard — LuxeStay{% endblock %}
+{% block page_title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<!-- Stat Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3 col-sm-6">
+    <div class="dash-stat">
+      <div class="dash-stat-icon gold"><i class="fa fa-bed"></i></div>
+      <div>
+        <div class="dash-stat-num">{{ total_rooms }}</div>
+        <div class="dash-stat-label">Total Rooms</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="dash-stat">
+      <div class="dash-stat-icon blue"><i class="fa fa-users"></i></div>
+      <div>
+        <div class="dash-stat-num">{{ total_users }}</div>
+        <div class="dash-stat-label">Registered Users</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="dash-stat">
+      <div class="dash-stat-icon green"><i class="fa fa-calendar-check"></i></div>
+      <div>
+        <div class="dash-stat-num">{{ total_bookings }}</div>
+        <div class="dash-stat-label">Total Bookings</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="dash-stat">
+      <div class="dash-stat-icon red"><i class="fa fa-dollar-sign"></i></div>
+      <div>
+        <div class="dash-stat-num">${{ total_revenue }}</div>
+        <div class="dash-stat-label">Total Revenue</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Bookings -->
+<div class="admin-card">
+  <div class="admin-card-header">
+    <span class="admin-card-title">Recent Bookings</span>
+    <a href="{{ url_for('manage_bookings') }}" class="btn btn-sm btn-outline-secondary">View All</a>
+  </div>
+  {% if recent_bookings %}
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th>Guest</th>
+          <th>Room</th>
+          <th>Check-In</th>
+          <th>Check-Out</th>
+          <th>Total</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in recent_bookings %}
+        <tr>
+          <td>
+            <strong>{{ b.user_name }}</strong><br>
+            <small class="text-muted">{{ b.user_email }}</small>
+          </td>
+          <td>{{ b.room_name }}</td>
+          <td>{{ b.check_in | format_date }}</td>
+          <td>{{ b.check_out | format_date }}</td>
+          <td class="fw-bold">${{ b.total_price }}</td>
+          <td><span class="status-badge status-{{ b.status }}">{{ b.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="text-muted text-center py-3">No bookings yet.</p>
+  {% endif %}
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-3 mt-3">
+  <div class="col-md-6">
+    <div class="admin-card">
+      <div class="admin-card-title mb-3">Quick Actions</div>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('add_room') }}" class="btn btn-warning btn-sm">
+          <i class="fa fa-plus me-1"></i>Add Room
+        </a>
+        <a href="{{ url_for('manage_bookings') }}" class="btn btn-info btn-sm text-white">
+          <i class="fa fa-list me-1"></i>Manage Bookings
+        </a>
+        <a href="{{ url_for('rooms') }}" target="_blank" class="btn btn-outline-secondary btn-sm">
+          <i class="fa fa-external-link-alt me-1"></i>View Rooms Page
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

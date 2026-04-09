@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Services — LuxeStay Hotel{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-content">
+    <h1>Our <span class="text-gold">Services</span></h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+        <li class="breadcrumb-item active">Services</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+    <h2 class="section-title">Premium <span class="text-gold">Amenities</span></h2>
+    <p class="section-subtitle">Everything you need for the perfect stay — all under one roof.</p>
+
+    <div class="row g-4">
+      {% set services = [
+        ('🍽', 'Fine Dining', 'Savour exquisite cuisine at our award-winning restaurant. From local delicacies to international flavours, our master chefs craft unforgettable culinary experiences.'),
+        ('🧖', 'Spa &amp; Wellness', 'Rejuvenate your senses at our world-class spa. Choose from a wide range of treatments including massages, facials, and hydrotherapy.'),
+        ('🏊', 'Infinity Pool', 'Take a dip in our stunning rooftop infinity pool offering panoramic city views. Open daily from 6 AM to 10 PM.'),
+        ('🏋', 'Fitness Centre', 'Stay in shape with our state-of-the-art gym equipped with the latest cardio and strength training equipment, open 24/7.'),
+        ('🚗', 'Airport Shuttle', 'Enjoy hassle-free transfers with our complimentary airport shuttle service running every hour.'),
+        ('🍸', 'Rooftop Bar', 'Unwind at our vibrant rooftop bar with craft cocktails, fine wines, and breathtaking sunset views.'),
+        ('📋', 'Conference Rooms', 'Host successful events in our fully equipped conference and banquet facilities accommodating up to 500 guests.'),
+        ('🧹', 'Housekeeping', 'Our attentive housekeeping team ensures your room is always immaculate, with daily cleaning and turndown service.'),
+        ('🛎', '24/7 Room Service', 'Order from our extensive menu any time of day or night with our prompt in-room dining service.'),
+        ('🅿', 'Valet Parking', 'Arrive in style with our complimentary valet parking service available for all guests.'),
+        ('👶', 'Childcare', 'Relax knowing your little ones are in safe hands with our certified childcare professionals.'),
+        ('📶', 'High-Speed Wi-Fi', 'Stay connected throughout your stay with complimentary high-speed Wi-Fi across all areas of the hotel.'),
+      ] %}
+      {% for icon, title, description in services %}
+      <div class="col-lg-4 col-md-6">
+        <div class="service-card">
+          <span class="service-icon">{{ icon }}</span>
+          <h5 class="mb-2">{{ title }}</h5>
+          <p class="text-muted small">{{ description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-pad bg-dark-custom">
+  <div class="container text-center">
+    <h2 class="mb-3">Tailor Your Perfect Experience</h2>
+    <p class="mb-4 opacity-75">Contact our concierge team to customise your stay with special packages and arrangements.</p>
+    <a href="mailto:concierge@luxestay.com" class="btn-primary-custom">Contact Concierge</a>
+  </div>
+</section>
+{% endblock %}

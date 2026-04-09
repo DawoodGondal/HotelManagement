@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block title %}Book a Room — LuxeStay Hotel{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-content">
+    <h1>Book Your <span class="text-gold">Stay</span></h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+        <li class="breadcrumb-item active">Booking</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="section-pad bg-light-custom">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="form-card">
+          <h4 class="mb-4">
+            <i class="fa fa-calendar-check text-gold me-2"></i>Reservation Details
+          </h4>
+
+          <form method="POST">
+            <div class="mb-3">
+              <label class="form-label" for="room_id">Select Room</label>
+              <select class="form-select" id="room_id" name="room_id" required>
+                <option value="">-- Choose a room --</option>
+                {% for room in rooms %}
+                  <option value="{{ room._id }}"
+                          data-price="{{ room.price_per_night }}"
+                          {% if selected_room_id == room._id|string %}selected{% endif %}>
+                    {{ room.name }} — ${{ room.price_per_night }}/night (Capacity: {{ room.capacity }})
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label" for="check_in">Check-In Date</label>
+                <input type="date" class="form-control" id="check_in" name="check_in" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="check_out">Check-Out Date</label>
+                <input type="date" class="form-control" id="check_out" name="check_out" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="guests">Number of Guests</label>
+              <select class="form-select" id="guests" name="guests">
+                {% for i in range(1, 6) %}
+                  <option value="{{ i }}">{{ i }} Guest{{ 's' if i > 1 else '' }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div id="price_preview" class="mb-3"></div>
+
+            <button type="submit" class="btn-submit">
+              <i class="fa fa-check-circle me-2"></i>Confirm Booking
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Info panel -->
+      <div class="col-lg-4 mt-4 mt-lg-0">
+        <div class="form-card">
+          <h6 class="fw-bold mb-3 text-gold">
+            <i class="fa fa-info-circle me-1"></i>Booking Info
+          </h6>
+          <ul class="list-unstyled small text-muted">
+            <li class="mb-2"><i class="fa fa-check text-success me-2"></i>Free cancellation up to 24h before check-in</li>
+            <li class="mb-2"><i class="fa fa-check text-success me-2"></i>Instant confirmation via email</li>
+            <li class="mb-2"><i class="fa fa-check text-success me-2"></i>No hidden charges</li>
+            <li class="mb-2"><i class="fa fa-check text-success me-2"></i>Best rate guarantee</li>
+          </ul>
+          <hr>
+          <p class="small text-muted">
+            <i class="fa fa-headset me-1 text-gold"></i>
+            Need help? Call us at<br>
+            <strong>+1 (800) 123-4567</strong>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
